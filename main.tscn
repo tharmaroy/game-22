@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c2n7aeu1c0tlp"]
+
+[ext_resource type="Script" uid="uid://c15nos8opk3xx" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bi4iq7ymggt7x" path="res://mob.tscn" id="2_h2yge"]
+
+[sub_resource type="Curve2D" id="Curve2D_1bvp3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720)
+}
+point_count = 3
+
+[node name="main" type="Node" unique_id=254860412]
+script = ExtResource("1_0xm2m")
+mob_scene = ExtResource("2_h2yge")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1590450313]
+anchors_preset = -1
+offset_right = 480.0
+offset_bottom = 720.0
+
+[node name="MobPath" type="Path2D" parent="." unique_id=1075882166]
+position = Vector2(2, 0)
+curve = SubResource("Curve2D_1bvp3")
+metadata/_edit_group_ = true
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=681516804]
+
+[node name="mob" parent="MobPath/MobSpawnLocation" unique_id=1803132696 instance=ExtResource("2_h2yge")]
+
+[node name="MobTimer" type="Timer" parent="." unique_id=814377836]
+wait_time = 0.5
+
+[connection signal="timeout" from="MobTimer" to="." method="_on_m_ob_timer_timeout"]

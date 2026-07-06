@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dgpvdwvy1s56p"]
+
+[ext_resource type="Texture2D" uid="uid://cwp32osjvtvq0" path="res://playerGrey_up1.png" id="1_hqtel"]
+[ext_resource type="Script" uid="uid://bt5ejpwmbyb7n" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Texture2D" uid="uid://dbmbdihr7afmh" path="res://playerGrey_up2.png" id="2_sweqy"]
+[ext_resource type="Texture2D" uid="uid://cjl2vawyjgbn1" path="res://playerGrey_walk2.png" id="3_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://wwwrenaxqetw" path="res://playerGrey_walk1.png" id="4_1jxqw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4p31"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2hs0m")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hqtel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_sweqy")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q4p31"]
+radius = 55.0
+height = 134.0
+
+[node name="Area2D" type="Area2D" unique_id=868496912]
+script = ExtResource("1_sweqy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=193457838]
+sprite_frames = SubResource("SpriteFrames_q4p31")
+animation = &"up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1879266687]
+shape = SubResource("CapsuleShape2D_q4p31")
